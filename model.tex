@@ -1,0 +1,218 @@
+\section{From histories to a finite game}\label{sec:model}
+
+Piece $i\in\{1,\ldots,G\}$ has $n_i\ge N=B+1$ copies. A read returns
+either a valid copy or a failure. The algorithm must actually read a valid
+copy of every piece. It chooses at most $W$ locations in each of two
+batches, pays for every request in a batch, and then sees all its replies.
+Only the second batch can depend on replies. Locations need not be read
+twice: a repeated reply can be simulated locally. Throughout, $G,W\ge1$.
+
+The adversary fixes a set of failed locations before the algorithm draws
+its private randomness. Let $X$ contain all sets of size at most $B$, and
+let $E$ contain the sets of size exactly $B$ within one piece. For domains
+$\mathcal D\supseteq\mathcal S$, define
+\[
+ C(\mathcal D,\mathcal S)=\min_{\pi:\ \text{zero error on }\mathcal D}
+ \max_{F\in\mathcal S}\mathbb E_\pi[\text{number of reads on }F].
+\]
+The minimum over an empty set is infinity. Write $\XX,\XE,\EE$ for the
+three choices of domains. The first letter specifies correctness and the
+second specifies scoring. Thus $\XX\ge\XE\ge\EE$. If $B=0$, all three
+costs are $G$ when $2W\ge G$ and infinite otherwise. Assume $B\ge1$ below.
+
+For the concentrated domain we also ask for the probability of
+\emph{detecting a failure} in batch one. This is distinct from retrieving a
+valid copy. Let $P$ be the largest achievable minimum detection probability
+over $E$, subject to zero error on $E$. Let $V(p)$ be the optimal cost on
+$E$ under that same correctness requirement and a detection guarantee of
+at least $p$ for each input in $E$. In particular, $V(0)=\EE$.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.94\linewidth]{history.png}
+\caption{The same replies imply different obligations. Here $B=2$, $G=8$,
+$W=6$. In $X$ one more failure could occur in any unfinished piece. In
+$E$ the failure in piece 1 certifies that pieces 7 and 8 are intact.}
+\label{fig:history}
+\end{figure}
+
+\subsection{The hard width constraint}
+Call the first-batch read counts $s=(s_1,\ldots,s_G)$ a \emph{plan}.
+Write $U=\sum_i s_i$, $z=|\{i:s_i=0\}|$, and let $P_h$ be the sum of the
+$h$ smallest counts. We always require $0\le s_i\le n_i$ and $U\le W$.
+Since the input family is finite, we may discard a single null set of
+random tapes and require correctness on every legal input for every
+remaining tape.
+
+\begin{lemma}\label{lem:width}
+A plan admits a zero-error completion on $X$ if and only if
+\begin{equation}\label{eq:width}
+ h(N-P_h)\le W\qquad(1\le h\le G).
+\end{equation}
+On $E$ the corresponding conditions are $zN\le W$ and
+$z+N-s_i\le W$ for every $1\le s_i\le B$.
+\end{lemma}
+\begin{proof}
+After $q$ failures in $X$, each unfinished piece requires $N-q$ fresh
+reads: all $B-q$ remaining failures could be placed there. The second
+batch is fixed by the observed replies and the random tape. It must
+therefore protect each piece separately, even though the corresponding
+worst completions need not occur together. This many
+locations remain, since all previous reads of that piece failed. If $h$
+pieces are unfinished then $q\ge P_h$. Conversely, when $P_h\le B$,
+fail exactly the reads in the $h$ lightest pieces. At least $h$ pieces
+are unfinished. Larger $P_h$ impose no condition.
+
+In $E$, if no failure is seen, each skipped piece could contain the entire
+failure set, so each needs $N$ reads. If a failure is seen, each skipped
+piece needs just one read. The only possible unfinished positive-count
+piece is the affected piece $i$, which then requires $N-s_i$ more reads.
+These bounds are attained by hiding all failures in a skipped piece when
+one exists, or by failing every read of a positive-count piece with
+$s_i\le B$ and placing the remaining failures there as well.
+\end{proof}
+
+\subsection{Cost columns}
+Uniformly permute locations within each piece. This preserves correctness,
+cannot increase worst expected cost and cannot lower the minimum detection
+probability: both input families are invariant under the permutations.
+Equivalently, for lower bounds on arbitrary strategies average the target
+locations within each piece while leaving the plan unchanged. Use the
+minimum completions of Lemma~\ref{lem:width}. Define
+\[
+ F_i(r)=1-\frac{\binom{n_i-r}{B}}{\binom{n_i}{B}},\qquad
+ R_i(r)=\begin{cases}(N-r)\binom{B}{r}/\binom{n_i}{r},&1\le r\le B,\\
+ 0,&\text{otherwise.}\end{cases}
+\]
+Here $F_i$ measures detection, whereas $R_i$ pays for the event that all
+positive reads of the affected piece fail. Write $C=U+zN$.
+
+\begin{lemma}\label{lem:columns}
+For correctness on $X$ it suffices to score the all-good column $C$ and
+the $G$ concentrated columns $c_i$. For $\XE$ omit $C$. For $\EE$ use
+the $E$-feasible plans and columns $e_i$, where
+\begin{equation}\label{eq:columns}
+ c_i=C+R_i(s_i)-zB s_i/n_i,\qquad
+ e_i=C+R_i(s_i)-zB F_i(s_i).
+\end{equation}
+In each case one minimizes the largest column expectation over a single
+distribution on feasible plans. For $V(p)$ add $\mathbb E F_i(s_i)\ge p$
+for every $i$.
+\end{lemma}
+\begin{proof}
+In $X$ each failure saves one read per skipped piece, while in $E$ the
+first detection saves $B$ per skipped piece. This gives the two formulas.
+For an arbitrary input in $X$ let $f_i$ count its failures in piece $i$.
+The expected savings on skipped pieces are $z\sum_i s_i f_i/n_i$.
+For $r\ge1$, $\binom{f_i}{r}\le (f_i/B)\binom{B}{r}$, and any further
+failures elsewhere only reduce the completion cost of a failed piece.
+Consequently the expected cost is at most
+\[
+ (1-\textstyle\sum_i f_i/B)C+\sum_i(f_i/B)c_i.
+\]
+The coefficients depend on the fixed input, not on the plan. Thus the
+bound survives mixing. Every column on the right is itself an input type.
+\end{proof}
+
+\section{Exact optimization with heterogeneous replication}\label{sec:algorithm}
+
+\begin{theorem}\label{thm:algorithm}
+Suppose the $G$ copy counts are explicit. For $W<G$, feasibility and
+all five values $\XX,\XE,\EE,P,V(p)$ are computable in polynomial bit
+time for rational feasible $p$. The general construction is pseudopolynomial in
+$W$ for $V(p)$ and $P$. For $\XX,\XE,\EE$ it can instead be made
+polynomial in $G,B,\log(W+1)$ and $\log(1+\max_i n_i)$.
+\end{theorem}
+
+\paragraph{One resource for all prefix tests.}
+Let $L$ bound the counts and $f(h)=N-W/h$. The prefix tests are equivalent
+to the existence of a threshold $t$ such that
+\begin{align}
+ \sum_i(t-s_i)_+ &\le \min_{1\le h\le G}\{ht-f(h)\},\label{eq:threshold}\\
+ t&\in\{0,\ldots,L\}\cup\bigl(\{f(h+1)-f(h):1\le h<G\}\cap[0,L]\bigr).
+ \notag
+\end{align}
+Indeed $ht-\sum_i(t-s_i)_+\le P_h$, with equality for $t$ between the
+$h$th and $(h+1)$st smallest entries (use $L$ at the upper boundary).
+Choose $h$ minimizing $P_h-f(h)$. Comparison to its neighbors shows that
+this interval intersects $[f(h+1)-f(h),f(h)-f(h-1)]$, taking missing
+bounds as infinite. The latter interval is ordered by concavity; its
+thresholds minimize $kt-f(k)$ at $k=h$. The left end of the intersection
+is a listed candidate. This proves the equivalence, including ties.
+The ordered-sum identity follows by applying~\cite[Lemma 1]{fan} to
+the nonnegative coordinates $L-s_i$; interpolating both sequences
+also gives the common threshold by Sion's theorem~\cite{sion}.
+
+Write $t=u/v$ in lowest terms. Since the nonintegral candidates are
+$W/[h(h+1)]$, $v\le G^2$. The integer capacity for the additive load
+$\sum_i(u-vs_i)_+$ is $\min_h\{hu-vN+\lfloor vW/h\rfloor\}$.
+Restricting to integer thresholds would fail: $B=1,W=8$ and
+$(0,0,0,0,1)$ admit $t=2/5$ but no integer witness.
+
+\paragraph{Extended formulation.}
+Choose the final number $z$ of skipped pieces at the source. For $X$ also
+choose a candidate threshold. Process one piece per layer, recording total
+width used, skips so far and, for $X$, cumulative load. An arc selects
+$r\le\min(n_i,L)$ reads of the next piece. Enforce the chosen budgets and
+the local $E$ tests of Lemma~\ref{lem:width} where applicable. Accept
+exactly $z$ skips at the sink; allow unused width. Put the common cost
+$U+zN$ on terminal arcs and the remaining terms of~\eqref{eq:columns}
+and the detection terms on the corresponding piece arcs. Fixing $z$
+before assigning costs preserves the product $zF_i(s_i)$.
+
+A unit source-to-sink flow is a mixture of paths. Conversely each feasible
+plan has a path; repeated threshold witnesses may be merged. Bound every
+expected cost column by a common variable and minimize it, or maximize a
+common lower bound on detection for $P$. Flow decomposition followed by
+within-piece randomization implements an optimal strategy. With
+$D_0=\min(W,GL)$ the $E$ network has $O(G^3(D_0+1)(L+1))$ arcs; the
+$X$ network adds a factor $O((G+L)(1+G^3L))$ for witnesses and load.
+
+When $W<G$, a skipped piece is unavoidable, so $B<W$ is necessary.
+Take $L=W$. The binomial coefficients have polynomial bit length and
+the rational linear programs have polynomial size. With arbitrary $W$,
+the $E$ network may still take $L=W$; infeasibility is immediate if
+$N>2W$ since even one piece could defeat all reads. We next justify the
+remaining bounds in Theorem~\ref{thm:algorithm}.
+
+\begin{lemma}\label{lem:fill}
+If $W\ge G$, every $X$-feasible plan can be made positive and capped at
+$N$ without increasing any concentrated $X$ cost. Consequently $\XX=\XE$,
+and $\XX=\EE$ precisely when some optimal $E$ mixture uses only positive
+$X$-feasible plans, assuming $\XX$ finite.
+\end{lemma}
+\begin{proof}
+Transfer $d=(U+z-W)_+\le z$ reads from entries above one to distinct
+zeros, then add one read to each remaining zero. There are enough excess
+reads since $W\ge G$. Neither operation decreases any $P_h$. For a
+formerly skipped target the new surcharge $R_i(1)\le B$ is covered by the
+common saving $zB+d$. For an old count $t$ reduced to $r\ge1$, the
+available saving is $d+zB(1-t/n_i)$. If $t\ge N$ the extra surcharge is
+at most $t-r$. If $t<N$ and $r<t$, it is at most
+\[
+ t-r+(N-t)B/n_i\le d+zB(1-t/n_i),
+\]
+by bounding the probability of all $r$ failures by $B/n_i$. Unchanged
+entries need no saving. Now cap counts at $N$: a subset involving a capped
+entry imposes no constraint, and the surcharge there is zero. With no
+skips the all-good column is redundant and $c_i=e_i$. Applying this
+operation to an optimal $\XE$ mixture proves both assertions.
+\end{proof}
+
+Thus for $W\ge G$ one may take $L=\min(W,N)$ for $\XX,\XE$. For $\EE$
+use $L=W$ if $W<GN$. Otherwise optimize over separate distributions on
+$1,\ldots,N$ for each piece, with objective
+$\sum_i\mathbb E s_i+\max_i\mathbb E R_i(s_i)$. Independent draws are
+feasible. For the reverse bound, clip each count into $[1,N]$. Each
+other piece costs at least its clipped count. A skipped target costs
+$N\ge1+R_i(1)$; a positive target pays at least the clipped count plus
+its expected surcharge. The clipping is common to all targets. This
+completes the proof of Theorem~\ref{thm:algorithm}.
+
+\paragraph{Explicit output can be long.}
+Take $G=2$, $B=W=4d-2$, $n_1=n_2=2B$, with $d\ge1$. The two-piece test
+forces $U\ge2d$. At equality neither count is zero and both surcharges
+are positive. Every other plan pays more in the first batch alone. The
+balanced plan $(d,d)$ is feasible and its all-failure probability per
+piece is at most $2^{-d}$. Thus $0<\XX-2d\le(3d-1)2^{-d}$. The reduced
+denominator needs $\Omega(d)$ bits on an $O(\log d)$-bit input. This is
+an output obstruction, not a hardness result for comparison or approximation.

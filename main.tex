@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\pdftrailerid{}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{splitresult}{Proposition (Separating the two savings)}
+\newcommand{\XX}{\mathsf{XX}}
+\newcommand{\XE}{\mathsf{XE}}
+\newcommand{\EE}{\mathsf{EE}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.15em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The Price of Concentrating Failures\\[3pt] in Two-Batch Retrieval\par}
+\medskip
+Review draft \quad $\cdot$ \quad 14 December 2026
+\end{center}
+\begin{abstract}
+A reader must retrieve one valid copy of every piece of an object in two
+batches of bounded width. At most $B$ locations have failed before the
+reader randomizes. We ask what changes if the reader models only inputs
+with all $B$ failures in one piece. When the first batch can touch every
+piece, restricting the inputs used to score expected cost does not change
+the optimum. Restricting correctness as well can lower it by a factor
+asymptotic to $B/4$. At narrower widths the two changes can both matter;
+for one failure only the scoring change matters. We determine the sharp
+combined factor for every budget and give exact flow formulations for
+heterogeneous copy counts. For a family
+with three or five copies per piece, we compute the full tradeoff between
+cost and first-batch detection. At the maximum detection probability, six
+labelled plans are necessary and sufficient. Immediately below it, every
+exact optimum needs at least seven, and the required support grows without
+bound with the instance size. A logarithmic number of plans suffices on
+the entire tradeoff curve.
+\end{abstract}
+
+\section{Introduction}
+Suppose an archive stores several copies of each piece of a snapshot. A
+reader issues one batch of requests, observes their replies, and has one
+batch left to recover all missing pieces. A stress test places every
+failure in a single piece. Does passing that test justify planning for
+that failure pattern alone?
+
+There are two ways to interpret this question. One can require recovery
+on every allowed failure pattern but measure cost only on concentrated
+patterns. Alternatively, one can drop the recovery requirement on all
+other patterns. The difference appears after the first failure: in the
+second model, the reader can infer that every other piece is intact.
+Figure~\ref{fig:history} shows how this inference changes an executable
+second batch. The two models need not even admit the same first batches.
+
+Even identical cost ratios can have opposite explanations. Consider two
+instances, with the same copy count for every piece within an instance.
+The three columns give the optimal worst expected reads before either
+change, after changing only scoring, and after changing both.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Instance & Full & Scoring only & Both\\\midrule
+$B=1$, 6 pieces, 2 copies, width 4 & $8$ & $23/3$ & $23/3$\\
+$B=2$, 8 pieces, 6 copies, width 6 & $12$ & $12$ & $23/2$\\\bottomrule
+\end{tabular}
+\end{center}
+Both ratios are $24/23$. Only scoring matters in the first row; only
+correctness matters in the second. Section~\ref{sec:price} derives both
+rows from a formula allowing unequal copy counts.
+
+\paragraph{Contributions.}
+Our first result is a reduction from failure patterns to a small set of
+cost columns and an exact algorithm for arbitrary copy counts
+(Lemmas~\ref{lem:width}--\ref{lem:columns}, Theorem~\ref{thm:algorithm}).
+The algorithm is polynomial in the binary input length when the batch
+width $W$ is below the number $G$ of pieces. At larger widths, a reduced
+fraction for the exact answer can itself require exponentially many bits.
+
+Our second result is the sharp ratio between the full and concentrated models
+(Theorem~\ref{thm:price}). At $W\ge G$, restricting scoring alone is free.
+For budgets one and two the largest loss over all widths instead requires
+skipping pieces, and the sharp factors are $12/11$ and $6/5$. We separate
+the two savings exactly when skipped pieces exhaust the second batch.
+For every fixed $B\ge3$, only two or three pieces can approach the worst ratio.
+We characterize the widths and replication limits that do so.
+
+Our third result concerns the information that makes concentration useful.
+For $B=2$ we exhibit a heterogeneous family approaching $6/5$ in which
+maximizing the probability of discovering a failure has unbounded additive
+cost. We determine the three- or four-segment cost curve and show that
+the minimum number of labelled plans drops strictly at its right endpoint
+(Theorems~\ref{thm:frontier} and~\ref{thm:support}). The proof uses both
+the costs of skipped pieces and the incidence pattern of double reads.
+
+\paragraph{Relation to prior work.}
+Search games optimize detection under resource constraints. Hohzaki's
+linear-effects formulation~\cite{hohzaki} accommodates detection gains
+assigned to successive search slots. Bahamondes and Dahan~\cite{bd}
+realize given marginals by distributions with linear support. Here the
+reader must finish every piece even after finding a failure. Expected
+completion cost contains a product of the number of skipped pieces and a
+target-specific detection probability. Marginal detection alone does not
+determine it. For example, with $B=1$, $W=4$ and five two-copy pieces,
+uniform permutations of $(1,1,1,1,0)$ and $(2,1,1,0,0)$ both detect with
+probability $2/5$ on each concentrated input. Their expected costs are
+respectively $6$ and $37/5$ by~\eqref{eq:columns}.
+
+Limited-adaptivity stochastic cover~\cite{ghuge} studies covering under
+a scenario distribution. We instead impose a hard width in each batch
+and take a maximum of per-input expectations. Robust selection with
+information discovery~\cite{chen} links observations to feasible actions;
+here a total count of successes cannot replace one success per piece.
+The capacity calculation also has a direct antecedent. For fixed $h<G$,
+each $h$-subset must receive at least $\ell=N-\lfloor W/h\rfloor$ reads.
+For $\ell=hq+r>0$, $1\le r\le h$, the minimum unconstrained total
+$G(q+1)-h+r$ follows from the coordinate star-configuration formula
+of Geramita et al.~\cite[Proposition 4.5]{star}. Balancing simultaneously
+solves these layers. Our comparison additionally requires pricing the
+continuation after each history and optimizing a common randomization.
+
+\input{model}
+\input{price}
+\input{frontier}
+\input{support}
+
+\section{Computational checks and limitations}\label{sec:checks}
+\paragraph{Exact games.}
+The accompanying program uses a restricted master problem and finds a
+violated plan by shortest path in the layered network. Given a probability
+vector $\pi$ on cost columns, nonnegative detection multipliers $\eta$,
+and a candidate lower bound $v$, the test is
+\[
+ \pi\cdot e(s)+\eta\cdot(p\mathbf1-F(s))\ge v
+ \quad\text{for every feasible plan }s.
+\]
+For $X$ use its own columns and no multipliers. For $P$ minimize the
+maximum miss probability. A second routine enumerates all count vectors,
+checks feasibility by failure-budget states, and verifies both the
+mixture and the lower certificate with rational arithmetic. Polynomial
+time in Theorem~\ref{thm:algorithm} refers to the full formulation, not
+to the number of restricted-master iterations.
+
+The data file lists 192 heterogeneous instances, 112 with $W<G$ and 80
+with $W\ge G$. For each we checked $P,\EE,V(P/2),V(P)$, and also $\XX$
+when feasible. The checks certify 936 finite values using 87,755 plan
+inequalities and agree on 24 infeasible $X$ cases. In 112 instances
+$V(P)>\EE$; in 30, already $V(P/2)>\EE$. These are counts in a fixed
+test collection, not estimated frequencies in a population.
+
+\paragraph{Checks without the optimization code.}
+For $B\in\{1,2\}$, $G\le3$ and $n_i\in\{B+1,B+2\}$ we enumerated
+26,308 first-batch reply classes across the two domains. For each class
+we minimized fresh reads against all compatible failure sets. We also
+checked the capacity classification on 42,979 triples $(B,G,W)$ and
+the two savings on 357 parameter choices with at most two replication
+levels. The introductory examples were checked on all 132 concentrated
+inputs. Direct enumeration of failure pairs verified the supporting
+lines on 59,089 feasible count histograms across 16 instances of
+\eqref{eq:family}. Only the two claimed histograms per instance attained
+the last line. The accompanying notes give ranges and controls.
+
+\paragraph{Small-support cross-check.}
+An independent mixed integer and real feasibility check avoids classifying
+exclusive rows. Split weights to six rows and fix the number of low rows
+from one to five. For every singleton or pair of rows introduce a
+nonnegative integer counting ordinary pieces skipped by exactly that
+subset. No larger subset is possible by the scaled-weight sum in
+Section~\ref{sec:support}. Impose the column counts, the cost equalities,
+the ordinary detection bounds, and~\eqref{eq:lambda}. Every row doubling a
+piece has weight at most $x/(3a)$ and at least one such row has equality,
+since fewer than $6a$ double reads cover $3a$ pieces. This relaxation was
+infeasible in all 140 tests for $3\le n\le9$, $1\le a\le n-2$.
+The two distributions in Figure~\ref{fig:plans} were also checked directly
+on all 66 fixed failure pairs each. Neither check replaces the proof.
+
+\paragraph{Scope and open questions.}
+Concentrating failures changes what a reader can infer, not just how many
+scenarios it must score. In the model studied here the cost of that change
+is bounded sharply, while the randomness needed by an exact optimum can
+change discontinuously. The support bounds leave a factor of order
+$\log\log G$ on the last open segment. It remains to determine whether
+comparable bounds hold for general copy counts or approximately optimal
+plans. The analysis assumes static failures and full-batch charging. It
+does not model cancellations, latency, repairs, or additional feedback rounds.
+
+\paragraph{Draft status.}
+AI tools assisted with mathematical development, proofs, code, figures,
+and writing. This draft has not undergone independent human verification
+or a complete priority review. It is not a submission.
+
+\begin{thebibliography}{10}
+\bibitem{bd} B. Bahamondes and M. Dahan.
+Hide-and-seek game with capacitated locations and imperfect detection.
+arXiv:2301.11541v1, 2023. Lemma 1 and Theorem 2.
+\bibitem{chen} X. Chen, M. Goerigk, and M. Poss.
+The robust selection problem with information discovery.
+arXiv:2501.02510v1, 2025. Proposition 4.
+\bibitem{coupling} S. Compton, D. Katz, B. Qi, K. Greenewald, and M. Kocaoglu.
+Minimum-entropy coupling approximation guarantees beyond the majorization barrier.
+arXiv:2302.11838v1, 2023. Theorem 4.2.
+\bibitem{fan} Y. Fan, S. Lyu, Y. Ying, and B.-G. Hu.
+Learning with average top-$k$ loss. arXiv:1705.08826v2, 2017. Lemma 1.
+\bibitem{star} A. V. Geramita, B. Harbourne, and J. Migliore.
+Star configurations in $\mathbb P^n$. arXiv:1203.5685v1, 2012. Proposition 4.5.
+\bibitem{ghuge} R. Ghuge, A. Gupta, and V. Nagarajan.
+The power of adaptivity for stochastic submodular cover.
+arXiv:2106.16115v1, 2021. Theorem 1.3 and Corollary 1.4.
+\bibitem{integer} D. Gijswijt and G. Regts.
+Polyhedra with the integer Carath\'eodory property. arXiv:1004.4552v1, 2010. Theorem 6.
+\bibitem{hansen} K. A. Hansen, R. Ibsen-Jensen, V. V. Podolskii, and
+E. Tsigaridas. Patience of matrix games. arXiv:1206.1751v1, 2012. Theorem 7 and Proposition 1.
+\bibitem{hohzaki} R. Hohzaki. A search game taking account of linear effects
+and linear constraints of searching resource. Journal of the Operations
+Research Society of Japan 55(1):1--22, 2012. Theorem 1.
+\bibitem{sion} M. Sion. On general minimax theorems.
+Pacific Journal of Mathematics 8(1):171--176, 1958. Theorem 3.4.
+\end{thebibliography}
+\end{document}

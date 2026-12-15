@@ -1,0 +1,223 @@
+\section{How many labelled plans are necessary?}\label{sec:support}
+
+Four indices do not mean four executable plans. Let $\sigma(x)$ be the
+minimum number of distinct first-batch count vectors on \emph{labelled}
+pieces attaining $V(p)$, with arbitrary positive real weights. We do not
+count the choice of locations inside a piece. The next result concerns
+exact optimality; it does not assert a discontinuity of the cost itself.
+
+\begin{theorem}\label{thm:support}
+On the family~\eqref{eq:family}, $\sigma(a)=6$. For every $x_1\le x<a$,
+\[
+ \sigma(x)\ge7,\qquad
+ \frac{(\sigma(x)+2)^{(\sigma(x)+2)/2}}{2^{\sigma(x)+1}}\ge n.
+\]
+Seven is attainable. On the entire frontier $\sigma(x)=O(\log G)$, and
+the constructed distribution on labelled plans has bounded Shannon entropy.
+\end{theorem}
+
+\subsection{What equality forces}
+Let $\lambda=a-x$. The last supporting line in Section~\ref{sec:frontier}
+forces standard low plans ($j=a-1$) with total probability $\lambda$ and
+high plans ($j=a$) with probability $1-\lambda$. Every special piece has
+double-read probability $x/(3a)$, since its class-average detection is
+tight and each piece must satisfy the same lower bound. Each ordinary
+piece must have equal minimum expected cost: their average already equals
+the worst cost. These conclusions hold before any permutation of labels.
+Indeed averaging the failed locations for a fixed piece gives a necessary
+bound for every strategy, even if its random choices of locations depend
+on its plan.
+
+Let $I_i$ indicate that ordinary piece $i$ is skipped. Its cost averaged
+over the failure pair is bounded below by
+\begin{equation}\label{eq:ordinary}
+ C_0+3j-\tfrac43(y+j-1)(1-I_i).
+\end{equation}
+The bound is tight in expectation for each ordinary piece. Reweight each
+plan by multiplying its probability by $y+j-1$ and renormalizing. By
+\eqref{eq:ordinary}, the new skip marginals are identical. Counting skips
+gives their common value
+\[
+ r=\frac14-\frac{\lambda(n-2)}{4n(n-1-\lambda)}.
+\]
+At $x=a$, the original skip probabilities are $1/4$. Every plan skips
+some ordinary piece, so it has weight at most $1/4$. Each special piece
+must be read twice with probability $1/3$, hence in at least two plans.
+Counting the required $6a$ incidences gives at least six plans. Divide
+the ordinary pieces into four equal blocks and the special ones into three.
+A common uniform point in $[0,1]$ selects a quarter to skip and a third
+to double. The two partitions have six joint intervals, proving equality.
+
+\paragraph{A denominator bound.}
+For $x_1\le x<a$ form the zero-one matrix of ordinary skips on the actual support
+of $b$ plans. Minimize the maximum row payoff over column distributions.
+The value $v$ satisfies $(n-1)/(4n)\le v\le r<1/4$: use uniform rows
+for the lower bound and the reweighted distribution for the upper bound.
+We do not need $v=r$. If $v=m/q$ in lowest terms, then
+$1/(4q)\le 1/4-v\le1/(4n)$, so $q\ge n$.
+At a basic optimum with $d\le b$ positive columns, $d$ tight row equations
+and normalization determine their weights and the value. Negating the
+value variable gives a zero-one coefficient matrix of order $d+1$.
+Its determinant in absolute value is at most
+$(d+2)^{(d+2)/2}/2^{d+1}$: border by ones, replace the original block
+$A$ by $\mathbf1\mathbf1^\top-2A$, and apply Hadamard's inequality.
+This is the standard matrix-game argument~\cite{hansen}. Cramer's rule
+and monotonicity give the stated bound. In particular, along any sequence
+with $n\to\infty$ the support is $\Omega(\log n/\log\log n)$, uniformly
+up to, but not including, the endpoint.
+
+If all draws instead use $T$ equiprobable tickets, even allowing duplicate
+plans, then $T\ge n$ for $x_1\le x<a$. Otherwise let $L_i,H_i$ count
+low and high tickets skipping piece $i$. The quantity
+$(n-2)L_i+(n-1)H_i$ is constant. The $L_i$ are congruent modulo $n-1$
+and differ by at most $T-1<n-1$, since both types occur. So they are
+equal. Summing gives $4n L_i=(n-1)T_-$ for the number $T_-$ of low
+tickets, contradicting $0<T_-<n$.
+
+\subsection{Excluding six plans at every size}
+Assume $x_1\le x<a$. If at most six plans suffice, split positive masses
+to obtain exactly six rows, allowing duplicates. Multiply their original
+weights by $n-2$ on low rows and $n-1$ on high rows, then scale so the
+weights skipping each ordinary piece sum to one. Each scaled weight is at
+most one. Their sum is $1/r>4$, so no ordinary piece is skipped by three
+or more rows: the remaining at most three could contribute at most three.
+
+Call weight-one rows exclusive. They skip only pieces skipped nowhere
+else. Let $d$ be their number, $f$ the number of low rows among them, and
+$g$ the number of low rows among the others. The remaining
+$(4-d)n+f$ ordinary pieces must each be skipped exactly twice. Therefore
+\begin{equation}\label{eq:count}
+ (d-2)n=2f+g,\qquad 0<f+g<6.
+\end{equation}
+Thus $d\ge3$. Five is impossible since one nonexclusive row cannot cover
+a piece twice. Six would imply $f=2n\ge6$. If $d=4$, the other two rows
+skip the same pieces and are of the same type. Merge them for ordinary
+accounting only. The five resulting weights are one and exactly $n$ rows
+are low, hence $n=3$ or $4$. The low and high masses before normalization
+are $n/(n-2)$ and $(5-n)/(n-1)$, respectively. This gives
+$\lambda=n(n-1)/(6n-10)$, respectively $3/4$ or $6/7$. But
+\begin{equation}\label{eq:lambda}
+ \lambda\le a-x_1=\frac{13/30}{16/30+(6y+1)/(30a)-2/(3n)},
+\end{equation}
+which is $39/67$ for $n=3$ and at most $26/35$ for $n=4$.
+
+It remains that $d=3$ and $n=2f+g\le9$. Each of the three nonexclusive
+rows misses some of the remaining $n+f$ pieces: if $f=0$, then $g=n=3$
+and each has only $n-1$ skips. A piece missed by any one of the three
+must occur in the other two. All three pairs therefore occur, so the
+three scaled weights are $1/2$. The total scaled low weight is
+$f+g/2=n/2$, out of $9/2$. Undoing the scaling yields
+\[
+ \lambda=\frac{n(n-1)}{10n-18},\qquad
+ \text{original weight of an exclusive low row}=\frac{2(n-1)}{10n-18}.
+\]
+If $a\ge2$ then $n\ge4$, $f\ge1$ and each row doubles some special
+piece. Fewer than $6a$ double-read incidences cover all $3a$ special
+pieces. Some piece is doubled exactly once. Its marginal must equal the
+maximum original row weight, namely that of an exclusive low row. Thus
+$(a-\lambda)/(3a)=2(n-1)/(10n-18)$, or $4a(n-3)=n(n-1)$.
+For $n=4,\ldots,9$ the required $a$ is respectively
+$3,5/2,5/2,21/8,14/5,3$. The first violates $y\ge2$; the last forces
+all rows low. The rest are nonintegral.
+
+If $a=1$ and $n\ge4$, $\lambda\ge6/11$ contradicts~\eqref{eq:lambda},
+whose right side is at most $13/30$. For $a=1,n=3$ we get $\lambda=1/2$
+and $p=9/20$. An ordinary skip probability cannot exceed
+$1-3p/2=13/40$. If $f=1$, the exclusive low row alone has weight $1/3$.
+If $f=0$, each remaining piece is skipped in two low rows of weight $1/6$
+each. Both contradict detection. This excludes six rows in every case.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{assignments.png}
+\caption{An attained drop from seven to six plans at $y=2,a=1$. Columns
+are labelled pieces. Dark cells in the first twelve columns are skips;
+dark cells in the last three are double reads. Light cells are single reads.
+Each row costs 13 first-batch reads.}\label{fig:plans}
+\end{figure}
+
+In Figure~\ref{fig:plans}A, each special piece is doubled with probability
+$1/6$. The first six ordinary pieces are skipped with probability $1/6$
+on high rows only. The others are skipped with low and high masses $1/6$
+and $1/12$, respectively. The ordinary costs equal $341/18$, and the
+special costs are $1133/60$. The minimum detection is $9/20$ and the
+maximum cost equals~\eqref{eq:curve}. Thus seven is attained. At $p=1/2$
+the optimal cost rises to 20 but six plans suffice.
+
+\subsection{A short implementation of the entire frontier}
+There are two requirements: a small set of outcomes and exactly the
+prescribed number of pieces in every outcome. Integer decomposition
+for totally unimodular systems~\cite[Theorem 6]{integer} gives the
+single-layer realization below. Entropy bounds for unconstrained
+couplings~\cite[Theorem 4.2]{coupling} do not impose the fixed size.
+We give the construction to track both the support and the entropy.
+
+\begin{lemma}\label{lem:short}
+Let $0<\delta\le1/2$. Let rational marginals $r_i\in[\delta,1-\delta]$ sum to an integer $k$,
+and let $D$ be a common denominator. They can be realized by a distribution
+on $k$-subsets with at most $(\lceil3/\delta\rceil+1)(1+\lfloor\log_2D\rfloor)$
+outcomes and entropy bounded in terms of $\delta$ alone.
+\end{lemma}
+\begin{proof}
+For integer $t\ge0$, round $tr$ down and assign the deficit to the largest
+fractional parts (break ties by index), obtaining $b(t)$ of sum $tk$ and coordinate errors below
+one. Start at $t=D$ and set $L=\lceil3/\delta\rceil$. If $t\le L+1$ put
+$w=t$; otherwise choose $w\in\{L,L+1\}$ of the same parity as $t$.
+Put $t'=(t-w)/2$. The integer demands $b(t)-2b(t')$ sum to $wk$. Each
+is between zero and $w$, by error less than three from $wr_i$ when
+$t'>0$, and directly by rounding otherwise. Realize these demands with
+$w$ sets by repeatedly taking the $k$ largest remaining demands. With
+$h$ sets left, the sum is $hk$, the maximum is at most $h$, and all
+entries equal to $h$ must be taken. This preserves the invariant.
+
+At layer $\ell$, starting with zero, give each set mass $2^\ell/D$ and
+recurse on $t'$ until zero. Writing $t_0=D$ and $t_{\ell+1}=t'_\ell$,
+the weighted demands sum to $\sum_\ell 2^\ell[b(t_\ell)-2b(t_{\ell+1})]=b(D)=Dr$.
+The same identity with $t$ in place of $b(t)$ gives total mass one
+after division by $D$. There are at most $1+\lfloor\log_2D\rfloor$ layers.
+The layer $h$ below the highest possible layer contributes at most
+$(L+1)(h+1)2^{-h}$ bits, a summable bound.
+\end{proof}
+
+For any fixed index, couple the ordinary skip sets and special double-read
+sets on a common unit interval. The joint support has size at most the
+sum of the two sizes minus one and entropy at most their entropy sum.
+At indices $a-1,a,H$ all nontrivial uniform marginals lie in $[1/6,5/6]$.
+At index zero the ordinary marginal $y/(4n)$ can be small. If it is at
+least $1/64$, Lemma~\ref{lem:short} suffices. Otherwise a uniform index-zero
+implementation alone could require $4n/y$ sets. We avoid that requirement.
+
+At the outer intersection $x_0$, put $u=x_0/H$ and
+$\rho=u(y+H-1)/[(1-u)(y-1)]$. At index zero choose uniformly from 32
+disjoint $y$-sets, possible since $4n>64y$. Let $q_i\in\{0,1/32\}$ be
+the resulting skip probabilities.
+At index $H$ prescribe ordinary skip marginals
+\begin{equation}\label{eq:compensate}
+ r_i=\frac{y+H}{4n}+\frac{y/(4n)-q_i}{\rho}.
+\end{equation}
+They sum to $y+H$, and their deviations cancel the earlier deviations
+in~\eqref{eq:ordinary}. Special marginals stay uniform.
+
+To check feasibility, $u/(1-u)=-D(0)/D(H)$ and
+$1/5\le-D(0)/(y-1)\le8/15$. The displayed cost formulas give
+\[
+ 3a/10<D(H)\le4(y+H-1)/5+H[6(y+H)+7]/(30a)\le2(y+H-1).
+\]
+The lower bound follows from convexity, $H\ge2a$ and
+$D(a)-D(a-1)>3/10$. Thus $\rho\ge1/10$ and, since $y/a<1/15$, $u<1/8$.
+Now $31/64\le(y+H)/(4n)\le7/12$. The correction in~\eqref{eq:compensate}
+lies between $-10/32$ and $10/64$, giving $1/6<r_i<5/6$.
+Unconditional ordinary skip probabilities are at most $1/32+1/8<1/4$.
+The two possible marginals in~\eqref{eq:compensate} have a common
+denominator polynomial in $G$, since the formulas use a fixed number of
+rational operations on integers polynomial in $G$.
+
+For the four-segment curve at $x\le0$, three disjoint $y$-sets chosen
+uniformly at index zero suffice: ordinary detection is at least $4/9$ and
+ordinary cost at most $C_0-8(y-1)/9<J(0)$. For the three-segment curve
+reuse the $x_0$ plan. Mixing neighboring knots now gives the entire
+frontier, adding at most one bit of entropy per binary mixing step.
+Only a constant number of steps is needed, irrespective of the denominator
+of $p$. One extra independent uniform draw from 30 values suffices for
+all locations: reduce modulo 3 or 5 for a single read and modulo 10 for
+an unordered pair of five. Only one piece is attacked in $E$, so correlations
+across pieces do not matter. This completes Theorem~\ref{thm:support}.

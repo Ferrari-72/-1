@@ -1,0 +1,165 @@
+\section{The price of detecting failures}\label{sec:frontier}
+
+On a narrow instance, detecting a failure in $E$ changes the second-batch
+cost of every skipped piece. Is maximizing the worst detection probability
+therefore cost-optimal? Even when the price ratio is nearly extremal, the
+two objectives can disagree. We solve this tradeoff for a family extending
+the $B=2$ construction of Figure~\ref{fig:price}.
+
+Let $a\ge1$, $y\ge2$ be integers, $n=y+a$, and take
+\begin{equation}\label{eq:family}
+ B=2,\quad W=3y+7a,\quad 4n\text{ ordinary pieces with 3 copies},\quad
+ 3a\text{ special pieces with 5 copies}.
+\end{equation}
+Thus $G=W+y$. Reading $W$ distinct pieces is $X$-feasible because
+$(y+q)(3-q)\le3y$ for $0\le q\le2$. Equation~\eqref{eq:forced} gives
+$\XX=C_0=W+3y$. For $E$ write
+\[
+ H=\lfloor7a/3\rfloor,\qquad x=10a(p-2/5).
+\]
+A \emph{standard plan of index $j$}, $0\le j\le H$, skips $y+j$ ordinary
+pieces, reads $j$ special pieces twice and reads all others once. It fills
+the width and satisfies Lemma~\ref{lem:width}. Its two class-average
+detection probabilities are $(3y+4a-j)/(6n)$ and $2/5+j/(10a)$.
+Detecting with probability $1/2$ on every target requires mean counts at
+least $3/4$ and $4/3$ respectively. Indeed, at every integer count $r$
+the ordinary detection probability is at most $2r/3$ and the special
+one is at most $1/10+3r/10$, by their diminishing increments. These
+requirements exhaust $W$. Uniform randomization within
+each class at $j=a$ attains both. Hence $P=1/2$ and $-4a\le x\le a$.
+
+By~\eqref{eq:columns} the two class-average costs are
+\begin{align*}
+ A(j)&=C_0+3j-\frac{(y+j-1)(3y+4a-j)}{3n},\\
+ J(j)&=C_0+3j-(y+j)\left(\frac45+\frac{j}{5a}\right)+\frac45-\frac{7j}{30a}.
+\end{align*}
+Let $D(j)=A(j)-J(j)$. Set
+\begin{align*}
+ \alpha&=\frac{A(H)-A(0)}H,& c&=\frac{J(H)-J(0)}H,\\
+ x_0&=\frac{-D(0)}{\alpha-c},& x_1&=a-\frac{D(a)}{D(a)-D(a-1)},\\
+ M_0&=2-\frac{13}{6(3y+8a)},& S_0&=\frac73-\frac{2}{3n}.
+\end{align*}
+Write $T_0=A(0)+\alpha x_0=J(0)+cx_0$.
+
+\begin{theorem}\label{thm:frontier}
+For~\eqref{eq:family}, the full cost curve is
+\begin{equation}\label{eq:curve}
+ V(p)=\begin{cases}
+ T_0,&x\le x_0,\ c<0,\\
+ J(0)+c\max(0,x),&x\le x_0,\ c>0,\\
+ T_0+M_0(x-x_0),&x_0\le x\le x_1,\\
+ A(a)+S_0(x-a),&x_1\le x\le a.
+ \end{cases}
+\end{equation}
+There are three affine segments if $y\ge11a-H-1$ and four otherwise.
+Four indices $0,H,a-1,a$ suffice, with within-class randomization.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{frontier.png}
+\caption{Exact cost curves for $a=1$. The horizontal part continues to
+$p=0$. At $y=2$ the internal breakpoints are $2/5$, $204/475$, and
+$148/335$. At $y=8$ the first two regimes have merged. Colors alternate
+to mark changes of slope.}\label{fig:curve}
+\end{figure}
+
+Figure~\ref{fig:curve} compares the two regimes at $a=1$. At $y=8$ the
+optimal unconstrained mixture already guarantees more than $2/5$;
+at $y=2$ the cost starts increasing immediately above $2/5$.
+
+\paragraph{Order and attainability.}
+We have $D(0)<0$, $D(a)=13/30$, and
+\[
+ -D(a-1)=1/10+y/(5a)+1/(30a)-2/(3n)>0.
+\]
+The last expression increases with $y$; at $y=2$ multiplying by
+$30a(a+2)$ gives $3a^2-a+26$. The quadratic $D$ is strictly convex, so
+$D(H)>0$. Its chord on $[0,H]$ lies strictly above the adjacent chord at
+$x_1$, giving $0<x_0<x_1<a$. Also $30ac=66a-6y-6H-7$ is never zero.
+With $\theta_0=5a/(3y+8a)$, the quadratic terms cancel in
+$(1-\theta_0)A+\theta_0J$, leaving slope $M_0$. Since
+$\alpha>2>M_0>1$, $c<M_0<S_0$. This proves the sign and slope claims.
+
+At $x_0$ mix indices $0,H$ to mean $x_0$; at $x_1$ mix $a-1,a$ to
+mean $x_1$. Both mixtures equalize the class costs. Interpolate between
+these mixtures for the middle segment. For $x\ge x_1$ use $a-1,a$ to
+mean $x$; the ordinary cost dominates. For $x\le x_0$ retain the first
+mixture if $c<0$, and otherwise mix $0,H$ to mean $\max(0,x)$.
+Every mean is at most $a$, so ordinary detection is at least $1/2$.
+Uniform class permutations turn the class averages into per-target guarantees.
+
+\paragraph{Lower certificates against arbitrary plans.}
+Write $z=y+k$, $q=W-U$, let $b$ count ordinary reads beyond the first
+on positive ordinary pieces, and let $t$ count skipped special pieces.
+There are $h=k-q-b$ repeat reads on special pieces, with $0\le h\le k\le H$.
+Let $A',J'$ be the class-average minimum costs and $F'$ the special
+class-average detection. Each entry below is the additional saving
+from one more read relative to the common base $U+3z$, at fixed $z$.
+The entries follow by counting the failure pairs hit by that read in
+\eqref{eq:columns}.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Read number & 1 & 2 & 3 & 4 & 5\\\midrule
+Ordinary & $4(z-1)/3$ & $(2z+3)/3$ & $1/3$ & --- & ---\\
+Special & $4(z-1)/5$ & $(6z+7)/10$ & $(4z+1)/10$ & $z/5$ & 0\\
+Special detection gain & $2/5$ & $3/10$ & $1/5$ & $1/10$ & 0\\\bottomrule
+\end{tabular}
+\end{center}
+Use only the diminishing gains \emph{after} the first read. Compared with
+standard index $k$, ordinary pieces have $t$ more first reads and $b$
+repeats, each saving less than one after division by $4n$ since
+$z\le y+H$. Special pieces lose $t$ first reads and have only $h$
+repeats. Put $r_1=4(z-1)/(15a)$ and $r_2=(6z+7)/(30a)$. Then
+\begin{align}
+ A'&\ge A(k)-q-b-t,\notag\\
+ J'&\ge J(k)-q+r_2(q+b)+r_1t,\label{eq:slack}\\
+ 10a(F'-2/5)&\le h-4t/3\le k-q-b-t.\notag
+\end{align}
+For $0\le\theta\le1$, $s\ge0$, the expectation of
+\[
+ (1-\theta)A'+\theta J'+10as(p-F')
+\]
+is a lower bound on worst cost under the detection constraint: the first
+two terms average target costs and the last has nonpositive expectation. Relative
+to $(1-\theta)A(k)+\theta J(k)+s(x-k)$ the coefficients of $q,b,t$ are
+bounded below, respectively, by
+\[
+ -1+\theta r_2+s,\qquad -(1-\theta)+\theta r_2+s,\qquad
+ -(1-\theta)+\theta r_1+s.
+\]
+For $(\theta,s)=(\theta_0,M_0)$ and $(0,S_0)$ all three are positive.
+The first choice gives a line independent of $k$; the second uses the
+supporting line of the integer sequence $A$ at $a-1,a$. These prove the
+middle and last pieces. In either case a third read of a special piece
+strictly loses detection. Thus equality forces standard plans and mean
+index $x$. On the last segment only $a-1,a$ can occur, by strict convexity.
+
+If $c<0$, $y\ge8a$ and $r_1,r_2\ge Y=y/(5a)$. Choose
+$\theta=\alpha/(\alpha-c)$, $s=0$. Here $-c=Y-\gamma$ with
+$\gamma=11/5-H/(5a)-7/(30a)>1$, so $\theta Y>1$.
+The three coefficients are positive. Since $\theta>\theta_0$ the
+weighted quadratic is strictly concave, with both endpoints at $T_0$.
+Finally, if $c>0$, compare with one read of every special piece at
+fixed $z$. Missing first reads only reduce savings, so
+\[
+ J'\ge J(0)+6k/5+(1-r_2)h
+ =J(0)+6(k-h)/5+[c+(H-k)/(5a)]h\ge J(0)+ch.
+\]
+As $\mathbb E h\ge\max(0,x)$, this proves the remaining lower bound and
+completes Theorem~\ref{thm:frontier}.
+
+\paragraph{Connection to the extremal ratio.}
+Along $a\to\infty$, $a=o(y)$, this family still satisfies
+$\XX/\EE\to6/5$, yet maximizing detection can have unbounded additive
+cost. Indeed $D(a)=13/30$ and the quadratic coefficient of $D$ is
+$1/(3n)+1/(5a)$. Its chord on $[0,H]$ therefore gives
+\[
+ a-x_0=\frac{13/30+a(H-a)(1/(3n)+1/(5a))}{\alpha-c}
+ \sim\frac{4a^2}{3y}.
+\]
+Now $\alpha-c\sim y/(5a)$, $S_0-M_0=O(1)$, and
+$a-x_1=O(a/y)$. Summing the two positive-slope increments yields
+$V(1/2)-\EE\sim (8/3)a^2/y$. Since $A(a)=5y+9a+1$ and
+$\XX=6y+14a$, the ratio follows. For example, $y=\lceil a^{3/2}\rceil$
+makes the additive cost diverge.

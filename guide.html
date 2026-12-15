@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两批鲁棒读取｜第二篇中文导读</title>
+<style>
+@page { size:A4; margin:0 }
+* { box-sizing:border-box }
+body { max-width:210mm; margin:auto; padding:13mm 16mm; color:#142d3e; background:white;
+  font:10.4pt/1.63 "Noto Sans CJK SC",sans-serif; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+header,footer { display:flex; justify-content:space-between; color:#14657a; font-size:9pt; font-weight:600 }
+header { border-top:4px solid #14657a; padding-top:7px }
+h1 { font:700 21pt/1.4 "Noto Serif CJK SC",serif; margin:14px 0 6px }
+p { margin:6px 0 }
+strong { color:#a4421c }
+.lead { font-size:11pt; margin:8px 0 12px }
+section { display:grid; grid-template-columns:27mm 1fr; border-top:1px solid #cfdbde; padding:8px 0; gap:9px }
+h2 { font-size:11pt; color:#14657a; line-height:1.55; margin:0 }
+small { font-size:8.7pt; font-weight:400; color:#526875 }
+figure { margin:8px 0 12px; padding:7px 12px; border:1px solid #cad7dc }
+img { width:100%; display:block }
+figcaption { font-size:9pt; color:#405a68; padding-top:4px }
+aside { padding:8px 12px; background:#edf5f5; font-size:9.6pt }
+footer { margin-top:10px; font-size:8.3pt; font-weight:400 }
+@media screen and (max-width:650px) { body { padding:5vw } section { grid-template-columns:1fr } }
+</style>
+<header><span>两批鲁棒读取　/　中文导读</span><span>审阅稿　·　2026 年 12 月 14 日</span></header>
+<h1>同样的成本比，为什么有两种相反的解释？</h1>
+<p class="lead">只用集中失效来打分，与只保证集中失效时读得全，差别在哪里？第 1 页给出两个成本比同为 24/23 的例子。一个只因改变计分省钱，另一个只因放宽成功要求省钱。</p>
+<p>每片至少有 B+1 份副本。对手先固定失效位置，读者再随机化；每批最多读 W 次，整批计费，必须每片成功一次。X 允许共至多 B 处失效，E 要求恰好 B 处集中在一片。XX、XE、EE 的第一个字母指定必须零错的范围，第二个指定在哪些输入上取最大期望成本。</p>
+<section><h2>一般算法<br><small>定理 3 · 页 4–5</small></h2><div>G 片的副本数可以不同。用一个共同阈值检验首批分配，再用分层网络求最优混合策略。W&lt;G 时按输入位长多项式可解；一般宽度下，三种成本按 B 伪多项式可解。</div></section>
+<section><h2>两项节约与总比值<br><small>定理 5 与分解命题 · 页 5–8</small></h2><div>W≥G 时 XX=XE；B=1 时 XE=EE。令 y=G−W≥B 且 W=y(B+1)，则改变计分和放宽零错的节约量分别为 B(y−B)τ 和 By(B−1)τ，τ 见页 6。对 XX 有限的实例，XX/EE 的上确界在 B=1、2 时为 12/11、6/5，大预算时渐近为 B/4。</div></section>
+<section><h2>发现与成本<br><small>定理 7 · 页 8–10</small></h2><div>在 E 域，p 是第一批发现失效的最低概率，不是读全概率。另取整数 y≥2、a≥1，B=2，4(y+a) 片有 3 份、3a 片有 5 份，W=3y+7a。最优成本随 p 分三段或四段变化，最高 p=1/2。即使 XX/EE 接近 6/5，追求最高发现率的额外成本仍可无界增长。</div></section>
+<section><h2>方案数跳变<br><small>定理 8 · 页 11–14</small></h2><div>只数按片号区分的首批读取次数向量，不数片内选址。该族最后一段未到端点时，精确最优至少需 7 种方案；到了端点恰需 6 种。全曲线可用 O(log G) 种方案实现，香农熵有常数上界。</div></section>
+<figure><img src="assignments.png" alt="左图七行、右图六行，蓝色表示跳过普通片，棕色表示读取两份特殊片，右侧为各行选取概率。">
+<figcaption><b>图 4 · 页 13</b>　取 y=2、a=1，共 15 片，每行读 13 次。蓝格跳过，棕格读两次，浅格读一次。把 p 从 45% 提到 50%，最坏期望由 341/18 升至 20，最少方案数却从 7 降到 6。费用曲线仍连续。</figcaption></figure>
+<aside><b>请教：</b>页 6–7 的分解是否已有更一般的先例？页 10 的下界有无遗漏非标准计划？页 12 的六行排除对任意正实权和重复行是否成立？<br><b>复验范围：</b>192 组异质算例、26,308 类回复、59,089 个首批类别计数、140 个小规模排除问题。有限复验不替代全规模证明。</aside>
+<footer><span>AI 参与推导、代码、图文。尚待独立人工复核与完整优先性核查。</span><span>研究稿 · 未投稿</span></footer>
+</html>

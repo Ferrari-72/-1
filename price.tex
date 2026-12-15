@@ -1,0 +1,209 @@
+\section{The sharp ratio between the two models}\label{sec:price}
+
+Fix $B\ge1$ and range over all finite instances with $\XX<\infty$.
+Write $M=\lceil(B+2)/2\rceil$ and $L_B=2N(N+1)/(2N(N+1)-B^2)$.
+
+\begin{theorem}\label{thm:price}
+The supremum of $\XX/\EE$ is $L_B$ when restricted to $W<G$. Without the
+width restriction the supremum is
+\begin{equation}\label{eq:price}
+ T_B=\begin{cases}
+ L_B,&B=1,2,\\
+ M/2,&B=3,7,\\
+ \lceil3M/2\rceil/3,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Neither supremum is attained. With $W<G$, equality $\XX=\EE$ holds
+exactly when $B=G-W=1$.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{prices.png}
+\caption{The combined ratio $\XX/\EE$ can reflect both a change in scoring
+and a change in correctness. A: the two
+suprema coincide only for budgets one and two. B: the family with
+$G=(B+2)y$ and $n_i=B+1$ approaches the dotted limits $12/11$ and $6/5$.
+Lines connect discrete parameter values.}\label{fig:price}
+\end{figure}
+
+\subsection{Forced skips: $W<G$}
+Put $y=G-W$, $C_0=W+yN$, $\alpha=W/G$ and $\beta=B/N$. Necessarily
+$W\ge yN$. Filling the width and balancing the counts preserves
+\eqref{eq:width}: a unit moved from a larger count to one smaller by at
+least two cannot decrease any minimum subset sum. Counts above $N$ may
+first be capped for feasibility. Hence reading one copy of each of $W$
+distinct pieces is feasible if any plan is. We claim
+\begin{equation}\label{eq:forced}
+ C_0\le\XX\le C_0+\alpha\beta(B-y)_+,\qquad
+ \EE\ge C_0-\alpha\beta(y-1)B.
+\end{equation}
+Indeed, with $z=y+k$ and $d=U+z-G$, the all-good cost is $C_0+kB+d$.
+It is minimized exactly by the distinct-piece plans.
+Choose one uniformly. A concentrated target is detected with probability
+$\alpha B/n_i$; on detection the cost changes from $C_0$ by $B-y$ in
+$X$ and by $-(y-1)B$ in $E$. This proves both $X$ bounds.
+
+For the remaining bound take a uniform target piece and uniform failed
+locations in it. Since $U\le W$, we have $d\le k$. Relative to $U+zN$,
+a singleton target saves at most $(z-1)B\beta$. A target read $r\ge2$
+times saves at most $zBr\beta$ by a union bound. Such counts sum to at
+most $2d$, since $r\le2(r-1)$. Total savings summed over targets are
+therefore at most $B\beta[(z-1)W+2k]$. Subtracting the proposed lower
+bound from the average cost leaves at least
+$d+kB[1-\beta(W+2)/G]\ge0$, since $G\ge W+1$ and $W\ge N$.
+
+When $y>1$ the uniform plan costs strictly less than $C_0$ in every $E$
+column. For $y=1$ we have $\EE=C_0$. If also $B>1$, attaining $C_0$ in
+$X$ would require only distinct-piece plans. Some piece is then read with
+positive probability, and its concentrated column strictly exceeds $C_0$.
+The case $B=y=1$ follows directly from~\eqref{eq:forced}.
+
+For $v=W/y\ge N$, equation~\eqref{eq:forced} gives
+\[
+ 1-\frac{\EE}{\XX}\le
+ \frac{\alpha\beta[(B-y)_++(y-1)B]}{C_0}
+ <\frac{B^2}{N}\frac{v}{(v+1)(v+N)}\le\frac{B^2}{2N(N+1)}.
+\]
+The function of $v$ decreases on $[N,\infty)$. To see sharpness and separate
+the two changes, consider widths for which skipped pieces alone can
+consume the entire second batch.
+
+\begin{splitresult}
+For $B=1$, $\XE=\EE$ at every width. For any $B\ge1$, let $y=G-W\ge B$
+and $W=yN$. With arbitrary replication, put
+$\tau=\min\{W/\sum_i n_i,\,1/\max_i n_i\}$. Then
+\begin{equation*}
+ \XX=C_0,\qquad \XX-\XE=B(y-B)\tau,\qquad
+ \XE-\EE=By(B-1)\tau.
+\end{equation*}
+\end{splitresult}
+\begin{proof}
+With one failure, $X$ adds only the all-good input to $E$. On its
+first-batch history, either all pieces have been obtained or a skipped
+piece could still hide the failure in $E$. Thus the minimum completions
+on scored histories are the same, and an unscored all-good history needs
+no extra provision. Equivalently, the width tests coincide and $c_i=e_i$.
+
+Now let $W=yN$. Both domains require $y\le z\le W/N=y$, so every plan
+reads exactly $W$ distinct pieces. Every such plan works on $X$: after
+$q$ failures it needs $(y+q)(N-q)\le yN$ because $y\ge B$.
+Let $u_i$ be the probability of reading piece $i$. On a concentrated
+input in piece $i$, detection has probability $Bu_i/n_i$. It saves
+$y-B$ reads under $X$ and $(y-1)B$ reads under $E$, relative to $C_0$.
+The all-good column therefore fixes $\XX=C_0$.
+
+Both remaining objectives are optimized by maximizing $\min_i u_i/n_i$.
+The constraints $\sum_i u_i=W$ and $0\le u_i\le1$ give the upper bound
+$\tau$. Start at $u_i=\tau n_i$ and distribute any remaining mass up to
+the caps. These marginals are realizable: two fractional coordinates can
+be perturbed in opposite directions, so every vertex of this bounded
+polytope is integral. Subtracting the two optimal costs gives the formulas.
+In the two introductory examples, $\tau$ is respectively $1/3$ and $1/8$.
+\end{proof}
+
+For $n_i=N$, we have $\tau=1/(N+1)$ and
+$1-\EE/\XX=(1-1/y)B^2/[2N(N+1)]$. Letting $y$ grow proves the first
+supremum. For $B=1$ this entire gap comes from scoring alone. For $B=2$
+and $y=2$, by contrast, the entire gap comes from correctness alone.
+
+\subsection{Width sufficient to touch every piece: $W\ge G$}
+For $G=1$ the two costs coincide: at positive first count the worst
+failure count is $B$, and skipping requires $N$ reads in either domain.
+Let $G\ge2$, $D=\max(1,N-W)$ and $S$ be the minimum total count of a
+positive $X$-feasible plan. Such a plan exists by Lemma~\ref{lem:fill}.
+For $m_*=\min_i n_i$, write $R$ for the surcharge of a smallest piece.
+We have
+\begin{align}
+ S&\le\XX\le S+R(D),\notag\\
+ GD+\min_{D\le k\le N}\{k-D+R(k)\}&\le\EE\le GD+R(D).\label{eq:sandwich}
+\end{align}
+The first line follows by restricting to positive plans; each count is
+at least $D$ and $R_i$ is nonincreasing on positive counts. In $E$, if
+$W<N$ skipping is forbidden and every count is at least $D$. Otherwise
+every piece still costs at least one read. Put the target on a fixed
+smallest piece. If skipped, charge it $N$ and set $k=N$; otherwise cap
+its first count at $N$ for a lower bound. This proves the second line's
+lower bound. The all-$D$ plan is $E$-feasible since $GD\le S\le W$.
+
+\paragraph{Surcharge drops.}
+For $Q_k=\binom Bk/\binom{m_*}k$, the difference $R(k)-R(k+1)$ is
+$Q_k+(N-k-1)(Q_k-Q_{k+1})$. Both terms decrease weakly: successive
+first-success probabilities have ratio $(B-k)/(m_*-k-1)\le1$ where
+defined. The largest drop is therefore
+\[
+ d(m_*)=\frac{B^2}{m_*}-\frac{B(B-1)^2}{m_*(m_*-1)}.
+\]
+For $B=1,2$ this is at most one and all ones are $X$-feasible. Thus
+\eqref{eq:sandwich} gives equality. For $B\ge3$, the sign of
+$d(m)-d(m+1)$ is that of $B-2(B-1)^2/(m-1)$. The maximum at $2B-2$ is
+at most $(B+2)/4\le T_B$. Summing the drops gives
+$R(D)<T_B[k-D+R(k)]$ for $k<N$, since $R(k)>0$ and $T_B>1$. For $k=N$
+use $R(D)<N-D$. In particular
+\begin{equation}\label{eq:strict}
+ T_B\EE>T_BGD+R(D).
+\end{equation}
+
+\paragraph{Capacity.}
+It remains to show $S\le T_BGD$ and identify equality. If $W<B$ then
+$D\ge2$ and $S\le W<B<4T_B\le GDT_B$. Otherwise $D=1$.
+Put $b=\lfloor M/2\rfloor$, so $N\le4b+1$.
+
+For $G\ge4$, if $W<Gb$ we are done. Otherwise try the all-$b$ plan.
+The singleton test holds since $W\ge B$. For $h\ge3$,
+$h(N-hb)\le3(N-3b)\le2(N-2b)$ since $N\le5b$. If the pair test fails,
+any feasible plan must give each pair at least $2b+1$ reads. The two
+smallest counts and the remaining $G-2$ counts then give
+$S\ge G(b+1)-1\ge4b+3$, contradicting $W<2(N-2b)\le4b+2$.
+So $S\le Gb$. If $T_B=b$, then $M$ is even, $b\ge2$ and $N\le4b-1$.
+Reducing one count to $b-1$ still works because
+$h(N+1-hb)\le4b\le W$. Thus equality is impossible for $G\ge4$.
+
+For $G=2,3$ put $m=N-\lfloor W/2\rfloor$. Balancing simultaneously
+maximizes each $P_h$ for a given total, so
+\[
+ S=\begin{cases}
+ \max(2,m),&G=2,\\
+ \max(3,\lceil3m/2\rceil,N-\lfloor W/3\rfloor),&G=3.
+ \end{cases}
+\]
+The pair term follows by summing all three pair constraints; conversely
+the lightest pair of a balanced triple of total $S$ has sum
+$\lfloor2S/3\rfloor$. Now $m=M$
+exactly for $B\le W\le B+1-(B\bmod 2)$. At $W=B$ the last term is
+$1+\lceil2B/3\rceil\le\lceil3M/2\rceil$. At $W\ge B+1$ it is at most
+$\lceil2N/3\rceil\le\lceil3M/2\rceil-1$ since $N\le2M-1$ and $M\ge3$.
+At $B=3,7$ the three-piece requirements at $m=M$ are respectively 5 and
+8, exceeding the width. At larger widths they fall to at most 3 and 6.
+Two pieces attain the capacity ratio $M/2$ in these two cases. For $B=4$
+use three pieces at $W=5$; for $B=5,6$ use two at $W=B$. For $B\ge8$,
+$\lceil3M/2\rceil\le B$, so three pieces at $W=B$ suffice. These cases
+give $S\le T_BGD$, with equality precisely at
+\begin{equation}\label{eq:extreme}
+ G\in\{2,3\},\quad B\le W\le B+1-(B\bmod 2),\quad
+ \lceil GM/2\rceil=GT_B\le W.
+\end{equation}
+Together with~\eqref{eq:strict} this proves the strict upper bound.
+At~\eqref{eq:extreme}, $GT_B/(G+B^2/m_*)\le\XX/\EE$, which tends to
+$T_B$ as $m_*\to\infty$. For $B\ge3$ the narrow-width bound is smaller:
+check $B=3,4$ directly and use $L_B<2\le T_B$ for $B\ge5$.
+This completes Theorem~\ref{thm:price}.
+
+\begin{corollary}\label{cor:limit}
+For fixed $B\ge3$, a sequence approaches $T_B$ exactly when it eventually
+satisfies~\eqref{eq:extreme} and $m_*\to\infty$. For $B\ge5$ along such
+sequences, $T_B-\XX/\EE=T_BB^2/(Gm_*)+O_B(m_*^{-2})$.
+\end{corollary}
+\begin{proof}
+Narrow widths are separated from $T_B$. If $G$ grows without bound along
+a subsequence, eventually $W\ge\lfloor N^2/4\rfloor$, so all ones work
+and the ratio is at most $1+B/G$. The same width test gives $S=G$ for
+unbounded $W$ and bounded $G$. Whenever $S<T_BGD$ the gap is at least
+$(T_BGD-S)/(GD+B)$ by~\eqref{eq:sandwich}--\eqref{eq:strict}. Hence only
+finitely many pairs remain, and eventually equality in the capacity bound
+is necessary. Bounded $m_*$ on a subsequence would leave a positive gap in
+\eqref{eq:strict}, since only finitely many smallest sizes remain.
+Sufficiency follows from the preceding lower bound. For $m_*\ge B^2$,
+\eqref{eq:sandwich} gives $\EE=G+B^2/m_*$. When $B\ge5$, balanced counts
+at equality are at least two, so $GT_B\le\XX\le GT_B+R(2)$ with
+$R(2)=O_B(m_*^{-2})$. Expanding the quotient proves the claim.
+\end{proof}
